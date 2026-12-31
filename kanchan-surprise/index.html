@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>For Kanchan ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:opsz,wght@9..144,400;9..144,600&display=swap" rel="stylesheet">
+<style>
+:root{--night:#2a0a22;--wine:#7a1038;--rose:#ff6f9c;--blush:#ffd9e4;--gold:#f7c96b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:linear-gradient(var(--night),#4a0d2e 40%,var(--night));color:var(--blush);font:17px/1.7 Fraunces,Georgia,serif;text-align:center;overflow-x:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+section{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:56px 20px;gap:20px}
+h1,h2{font-weight:600;line-height:1.2;color:#fff}
+h1{font-size:clamp(2.4rem,11vw,5rem)}h2{font-size:clamp(1.7rem,7vw,2.6rem)}
+.hand{font-family:Caveat,cursive;font-size:1.6rem;line-height:1.35}
+button{font:600 1rem Fraunces,serif;border:0;border-radius:40px;padding:14px 28px;background:linear-gradient(120deg,var(--rose),#d81b60);color:#fff;cursor:pointer;box-shadow:0 0 28px #ff6f9c77}
+button:disabled{opacity:.45}button:focus-visible{outline:3px solid var(--gold)}
+#main{display:none}
+#clock{font-size:2.4rem;color:var(--gold);font-variant-numeric:tabular-nums}
+.paper{background:#fff6ee;color:#4a1427;max-width:520px;padding:30px 24px;border-radius:6px;box-shadow:0 20px 50px #0008;text-align:left;white-space:pre-wrap;min-height:200px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;width:100%;max-width:560px}
+.pol{background:#fff;color:#4a1427;padding:6px 6px 2px;border-radius:4px;box-shadow:0 8px 20px #0007;transform:rotate(-3deg);font:700 1.2rem Caveat,cursive}
+.pol:nth-child(even){transform:rotate(3deg)}
+.pol img,.big img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;background:linear-gradient(135deg,var(--rose),var(--wine))}
+#deck{position:relative;width:min(300px,80vw);aspect-ratio:3/4;cursor:pointer;border:0;background:none;box-shadow:none;padding:0}
+#deck img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:8px solid #fff;border-bottom-width:40px;border-radius:6px;box-shadow:0 14px 34px #0009;transition:transform .6s,opacity .6s}
+#env{position:relative;width:min(320px,85vw);height:210px;padding:0;border-radius:8px;background:#f3b8c6;color:#7a1038;animation:bob 2s ease-in-out infinite}
+#env::before{content:"";position:absolute;inset:0;background:#e2899f;clip-path:polygon(0 0,100% 0,50% 62%);transform-origin:top;transition:transform .8s}
+#env.open::before{transform:rotateX(180deg)}
+#env span{position:absolute;left:0;right:0;top:100px;font-size:3rem}#env small{position:absolute;left:0;right:0;bottom:14px}
+@keyframes bob{50%{translate:0 -8px}}
+.paper{display:none}.next{background:none;border:1px solid var(--gold);color:var(--gold);box-shadow:none}
+#box{position:fixed;inset:0;background:#160410ee;display:none;place-items:center;z-index:8;padding:20px}
+.big{background:#fff6ee;color:#4a1427;padding:12px;border-radius:8px;width:min(360px,100%);max-height:100%;overflow:auto}
+.big img{aspect-ratio:auto;max-height:55vh;object-fit:contain;background:none}
+.big p{padding:10px}
+ul{list-style:none;max-width:500px}li{padding:14px 0;border-bottom:1px solid #ffd9e433}
+#rose{position:relative;width:240px;height:240px}
+#rose i{position:absolute;left:50%;top:50%;width:var(--w);height:var(--w);margin:calc(var(--w)/-2);border-radius:50% 8% 50% 50%;background:radial-gradient(circle at 30% 30%,#ff5c8a,#a30d3c 75%);box-shadow:0 0 10px #0006;transform:rotate(var(--a)) scale(.3);transition:transform 2.2s cubic-bezier(.3,1.3,.5,1) var(--d)}
+#rose.open i{transform:rotate(calc(var(--a) + 90deg)) translate(var(--t),var(--t)) scale(1)}
+.late{opacity:0;transition:opacity 1.5s 2.2s}.open~.late{opacity:1}
+#us{width:min(360px,88vw);font-size:1.6rem;transform:rotate(-2deg)}
+#mute{position:fixed;right:14px;bottom:14px;z-index:9;padding:10px 16px;display:none}
+@media(max-width:360px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+
+<section id="gate">
+<h1>Hey Kanchan…</h1>
+<p class="hand">Miss Badmash, ek chhota sa surprise hai tumhare liye ❤️</p>
+<p id="wait">It unlocks at 12:00. Thoda sabar karo 😌</p>
+<div id="clock"></div>
+<button id="open" disabled>Open your surprise ❤️</button>
+</section>
+
+<div id="main">
+<section>
+<h2>Look who makes my year 🥹</h2>
+<button id="deck" aria-label="Next photo"></button>
+<p class="hand">Photo pe tap karo, Miss Badmash 👆</p>
+</section>
+
+<section>
+<h2>A letter from my heart</h2>
+<button id="env"><span>💌</span><small>Tap to open</small></button>
+<div class="paper hand" id="letter"></div>
+</section>
+
+<section>
+<h2>12 months, 12 wishes</h2>
+<p>Har photo ke peeche ek wish chhupi hai. Tap karo.</p>
+<div class="grid" id="months"></div>
+</section>
+
+<section>
+<h2>My promises to you</h2>
+<ul>
+<li>Doori chahe jitni ho, I will make time for you.</li>
+<li>I will listen, even to the longest stories.</li>
+<li>I will cheer the loudest for your dreams.</li>
+<li>I will keep making you smile, Miss Badmash.</li>
+<li>I will work towards more days together and fewer video calls.</li>
+</ul>
+</section>
+
+<section>
+<h2>A rose that won't wilt</h2>
+<div id="rose"></div>
+<p class="late hand">Just like this rose, I hope your life keeps blooming with happiness, love and beautiful surprises.</p>
+<button id="wish">Make a wish ❤️</button>
+</section>
+
+<section>
+<h2>Abhi door hoon, but…</h2>
+<p>Jab tak main saamne nahi hoon, ye wala hug rakh lo.</p>
+<button id="hug">Send me a hug 🤗</button>
+<p class="hand" id="hugmsg" aria-live="polite"></p>
+</section>
+
+<section id="end">
+<h1>Happy New Year 2027 ❤️</h1>
+<div class="pol seen" id="us"><img src="photo1.jpg" alt="Yogesh and Kanchan">You and me ❤️</div>
+<p>Kanchan, no matter what this year brings, I hope it brings you happiness, good health and countless reasons to smile. Aur is saal, hopefully, bahut saari mulaqatein.</p>
+<p class="hand">With love,<br>Yogesh ❤️</p>
+<button id="secret" aria-label="A hidden heart" style="background:none;box-shadow:none">🤍</button>
+<p class="hand" id="sec" aria-live="polite"></p>
+</section>
+</div>
+
+<button id="mute">🔊</button>
+<div id="box" role="dialog" aria-modal="true"><div class="big"><img id="bimg" alt="Kanchan"><p class="hand" id="btxt"></p><button id="close">Close</button></div></div>
+
+<script>
+// ===== EDIT YOUR WORDS HERE =====
+const LETTER=`Dear Kanchan,
+
+As another year begins, I just want to tell you how special you are to me.
+
+Abhi hum door hain, but you are still the first person I want to share things with. Every call, every little message, every bit of your badmashi means more to me than you realise.
+
+I don't know what 2027 has planned, but I hope it gives us many reasons to laugh, grow and finally close this distance a little more.
+
+Happy New Year, my Miss Badmash ❤️`;
+const WISHES=[
+"May your year start with a big smile. Aur thodi si badmashi.",
+"May you always feel loved, even from far away.",
+"May you get closer to everything your heart wants.",
+"May every day give you one new reason to smile.",
+"May happiness follow you everywhere, bina bulaye.",
+"May your dreams keep growing bigger.",
+"May this month bring us beautiful memories.",
+"May you always find strength on the hard days.",
+"May life surprise you in the sweetest ways.",
+"May your hard work turn into wins.",
+"May your days be full of warmth and peace.",
+"May we end the year grateful, and together."];
+// ================================
+const $=id=>document.getElementById(id);
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+// Countdown to midnight on her phone's clock. Add ?preview to the link to skip it.
+const target=new Date(2027,0,1).getTime();
+const preview=location.search.includes('preview');
+function tick(){
+  const s=Math.max(0,Math.ceil((target-Date.now())/1000));
+  if(s&&!preview){
+    $('clock').textContent=[s/3600,s/60%60,s%60].map(n=>String(Math.floor(n)).padStart(2,'0')).join(' : ');
+    setTimeout(tick,500);
+  }else{$('clock').textContent='';$('wait').textContent='It’s time! 🎉';$('open').disabled=false}
+}
+tick();
+
+// Soft original melody, made in the browser
+let ac,vol,step=0;
+const NOTES=[523,659,784,659,440,523,659,523,349,440,523,440,392,494,587,494];
+function play(){
+  const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;
+  o.type='triangle';o.frequency.value=NOTES[step++%NOTES.length];
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.12,t+.04);
+  g.gain.exponentialRampToValueAtTime(.0001,t+1.4);
+  o.connect(g).connect(vol);o.start(t);o.stop(t+1.5);
+}
+$('open').onclick=()=>{
+  $('gate').style.display='none';$('main').style.display='block';scrollTo(0,0);
+  const A=window.AudioContext||window.webkitAudioContext;
+  if(A){ac=new A();vol=ac.createGain();vol.connect(ac.destination);ac.resume();setInterval(()=>{if(ac.state==='running')play()},480);$('mute').style.display='block'}
+  burst(innerWidth/2,innerHeight/2,70);
+  };
+$('mute').onclick=()=>{const off=vol.gain.value>0;vol.gain.value=off?0:1;$('mute').textContent=off?'🔇':'🔊'};
+
+// Months: photo2.jpg to photo13.jpg
+'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ').forEach((m,i)=>{
+  const b=document.createElement('button'),src=`photo${i+2}.jpg`;
+  b.className='pol';b.style.borderRadius='4px';b.style.background='#fff';b.style.color='#4a1427';b.style.padding='6px 6px 2px';
+  b.innerHTML=`<img src="${src}" alt="Kanchan" loading="lazy">${m}`;
+  b.onclick=()=>{b.classList.add('seen');$('bimg').src=src;$('btxt').textContent=m+': '+WISHES[i];$('box').style.display='grid';$('close').focus()};
+  $('months').append(b);
+});
+$('close').onclick=()=>$('box').style.display='none';
+
+// Photo deck: tap to send the top photo to the back
+const deck=[2,3,4,5,6,7,8,9,10].map(n=>{const im=new Image();im.src=`photo${n}.jpg`;im.alt='Kanchan';$('deck').append(im);return im});
+function stack(){deck.forEach((im,i)=>{im.style.zIndex=20-i;im.style.transform=`rotate(${i?(i%2?6:-6):-1}deg)`;im.style.opacity=i<4?1:0})}
+stack();
+$('deck').onclick=()=>{const top=deck[0];top.style.transform='translateX(110%) rotate(20deg)';burst(innerWidth/2,innerHeight/2,14,'💗');setTimeout(()=>{deck.push(deck.shift());stack()},450)};
+
+// Envelope opens, then the letter types itself (tap the letter to show it all)
+$('env').onclick=()=>{
+  $('env').classList.add('open');burst(innerWidth/2,innerHeight/2,40,'❤️');
+  setTimeout(()=>{$('env').style.display='none';$('letter').style.display='block';
+    let i=0;const t=setInterval(()=>{$('letter').textContent=LETTER.slice(0,i+=2);if(i>=LETTER.length)clearInterval(t)},50);
+    $('letter').onclick=()=>i=LETTER.length;
+  },900);
+};
+
+// A "next" button under every section
+const secs=[...document.querySelectorAll('#main section')];
+secs.slice(0,-1).forEach((s,i)=>{const b=document.createElement('button');b.className='next';b.textContent='Aage dekho ↓';b.onclick=()=>secs[i+1].scrollIntoView({behavior:'smooth'});s.append(b)});
+
+// Rose petals
+for(let i=0;i<18;i++){
+  const p=document.createElement('i');
+  p.style.cssText=`--w:${150-i*7}px;--a:${i*137}deg;--t:${(18-i)/2}px;--d:${(17-i)*.08}s`;
+  $('rose').append(p);
+}
+$('wish').onclick=()=>{$('rose').classList.add('open');burst(innerWidth/2,innerHeight/2,40)};
+$('hug').onclick=()=>{$('hugmsg').textContent='Sending you the biggest hug! 🤗❤️';burst(innerWidth/2,innerHeight/2,120,'❤️')};
+let taps=0;
+$('secret').onclick=()=>{if(++taps>=3)$('sec').textContent='Secret: tum sabse badi badmash ho, aur meri favourite bhi ❤️';burst(innerWidth/2,innerHeight*.7,12,'💖')};
+
+// Hearts and fireworks
+const c=$('fx'),x=c.getContext('2d');let P=[];
+function size(){c.width=innerWidth;c.height=innerHeight}size();onresize=size;
+function burst(px,py,n,ch){
+  if(calm)return;
+  const col=['#ff6f9c','#f7c96b','#fff','#ff3d6e'][Math.random()*4|0];
+  for(let i=0;i<n;i++){const a=Math.random()*6.28,v=Math.random()*6+1;P.push({x:px,y:py,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:80,col,ch})}
+}
+let finale=false;
+new IntersectionObserver(e=>finale=e[0].isIntersecting,{threshold:.2}).observe($('end'));
+let f=0;
+(function loop(){
+  x.clearRect(0,0,c.width,c.height);f++;
+  if(!calm&&f%35===0)P.push({x:Math.random()*c.width,y:c.height,vx:0,vy:-1.5,l:400,ch:'💗',float:1});
+  if(finale&&f%30===0)burst(Math.random()*c.width,Math.random()*c.height*.5,45);
+  P=P.filter(p=>p.l-->0);
+  for(const p of P){
+    p.x+=p.vx;p.y+=p.vy;if(!p.float)p.vy+=.06;
+    x.globalAlpha=Math.min(1,p.l/60)*(p.float?.6:1);
+    if(p.ch){x.font='18px serif';x.fillText(p.ch,p.x,p.y)}
+    else{x.fillStyle=p.col;x.beginPath();x.arc(p.x,p.y,2.5,0,7);x.fill()}
+  }
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
